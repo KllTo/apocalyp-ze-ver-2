@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-pack="1" data-v="1d228201" data-dv="f2e6dba6">
+<head>
+<meta charset="utf-8">
+<title>Apocalyp-ze!</title>
+<meta name="description" content="Apocalyp-ze! Hold a derelict plant against waves of the dead. A zombie shooter for 1 to 4 players that runs in the browser.">
+<meta property="og:title" content="Apocalyp-ze!">
+<meta property="og:description" content="Apocalyp-ze! Hold a derelict plant against waves of the dead. A zombie shooter for 1 to 4 players that runs in the browser.">
+<meta name="theme-color" content="#05080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%2305080b'/%3E%3Cpath fill='%23ff3b4e' d='M12 3a8 8 0 0 0-8 8c0 3 1.500 5 3.500 6.400V20a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1v-2.600C18.500 16 20 14 20 11a8 8 0 0 0-8-8zM8.700 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm6.600 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/game.css?v=4fe8a8bd">
+</head>
+<body>
+<canvas id="c" aria-label="Game view"></canvas>
+<div id="load"><div class="ld"><h1 class="logo">Apocalyp-<em>ze!</em></h1><p id="ldt">Opening the gates</p><div class="bar"><i id="ldb"></i></div></div></div>
+<div id="fail" hidden><div class="ld"><h1 class="logo">Apocalyp-<em>ze!</em></h1><p id="failt"></p><button id="failb" class="big">Try again</button></div></div>
+
+<main id="menu" hidden>
+ <header><h1 class="logo">Apocalyp-<em>ze!</em></h1><nav id="nav"><button data-t="play">Play</button><button data-t="join">Join a match</button><button data-t="op">Operator</button><button data-t="set">Settings</button><button data-t="how">Controls</button></nav></header>
+ <section id="panel"></section>
+</main>
+
+<div id="hud" hidden>
+ <div id="x"><b></b><b></b><b></b><b></b><i></i></div><div id="hm"></div><div id="dirs"></div><div id="marks"></div><div id="nums"></div><div id="scope"></div>
+ <div id="cmp"><div id="cmps"></div><div id="cmpt" hidden></div></div>
+ <div id="tr" class="gp"><div id="wv"></div><div id="pips"></div><div id="wc"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9c0 3.300 1.700 5.700 4 7.200V21a1 1 0 0 0 1 1h1.500v-2.500h1.500V22h2v-2.500h1.500V22H16a1 1 0 0 0 1-1v-2.800c2.300-1.500 4-3.900 4-7.200a9 9 0 0 0-9-9zM8.300 10a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400zm7.400 0a2.200 2.200 0 1 1 0 4.400 2.200 2.200 0 0 1 0-4.400zM12 14.500l1.300 2.500h-2.600z"/></svg><div id="wn"></div></div><div id="net"></div></div>
+ <div id="tl"><div id="team"></div><div id="feed"></div></div>
+ <div id="boss" hidden><span></span><div class="bar"><i></i></div><div class="arm"><u></u></div></div><div id="hold" hidden><span></span><div class="bar"><i></i></div></div>
+ <div id="title"><h2></h2><p></p></div><div id="hint"></div><div id="toast"></div><div id="ban"></div><div id="flat">Flatline</div>
+ <div id="prog" hidden><i></i></div>
+ <div id="bl"><div id="pop"></div><div id="vit" class="gp vit"><div class="rank"><span id="pki"></span><b id="lvl"></b></div><div class="ar"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2 4 5v7c0 5 3.400 8.600 8 10 4.600-1.400 8-5 8-10V5z"/></svg><span id="arn"></span><div class="bar"><i id="arb"></i></div></div><div class="hp"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span id="hpn"></span><div class="bar"><i id="hpb"></i><u id="hpr"></u></div></div><div class="xp"><i id="xpb"></i></div></div></div>
+ <div id="br"><div id="scr"></div><div class="gp gun"><div id="wn2"></div><div id="am"><b></b><span></span></div><div id="amb"><i></i></div></div>
+  <div class="ab"><div id="a3" class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 9-13h-6z"/></svg><kbd>T</kbd></div><div id="a2" class="ico"><svg viewBox="0 0 24 24"><path d="M9 2h6v3l2 2v2a7 7 0 1 1-10 0V7l2-2z"/></svg><kbd>G</kbd><em id="gn"></em></div><div id="a1" class="ico"><svg viewBox="0 0 24 24"><path d="m20.700 5.400-2.100-2.100-1 1-1.900-1.900-1.400 1.400 1.200 1.200-1.300 1.300-1.200-1.200-1.400 1.400.7.700-7.300 7.300v3.200L2.600 20 4 21.400l2.300-2.300h3.200l7.300-7.300.7.700 1.400-1.400-1.200-1.200 1.300-1.300 1.200 1.200 1.400-1.400-1.900-1.900z"/></svg><kbd>Q</kbd></div></div><div id="wl"></div></div>
+ <div id="score" hidden></div>
+ <form id="chat" hidden><input id="chi" maxlength="90" autocomplete="off" aria-label="Message to team" placeholder="Message to team"></form>
+</div>
+<div id="touch" hidden><div id="stick"><i></i></div><button data-k="fire" class="f">Fire</button><button data-k="ads">Aim</button><button data-k="reload">Reload</button><button data-k="jump">Jump</button><button data-k="crouch">Crouch</button><button data-k="dash">Dash</button><button data-k="melee">Bash</button><button data-k="gren">Throw</button><button data-k="heal">Heal</button><button data-k="gad">Gadget</button><button data-k="swap">Swap</button><button data-k="use">Use</button><button data-k="squad">Squad</button><button data-k="menu">Menu</button></div>
+<div id="stream" hidden></div>
+<div id="shop" class="ov" hidden></div>
+<div id="pause" class="ov" hidden></div>
+<div id="res" class="ov" hidden></div>
+<script src="js/math.js?v=4fe8a8bd"></script><script src="js/shaders.js?v=4fe8a8bd"></script><script src="js/gl.js?v=4fe8a8bd"></script><script src="js/textures.js?v=4fe8a8bd"></script><script src="js/anim.js?v=4fe8a8bd"></script><script src="js/data.js?v=4fe8a8bd"></script><script src="js/guard.js?v=4fe8a8bd"></script><script src="js/load.js?v=4fe8a8bd"></script><script src="js/audio.js?v=4fe8a8bd"></script><script src="js/world.js?v=4fe8a8bd"></script><script src="js/fx.js?v=4fe8a8bd"></script><script src="js/zeds.js?v=4fe8a8bd"></script><script src="js/player.js?v=4fe8a8bd"></script><script src="js/p2p.js?v=4fe8a8bd"></script><script src="js/net.js?v=4fe8a8bd"></script><script src="js/game.js?v=4fe8a8bd"></script><script src="js/plant.js?v=4fe8a8bd"></script><script src="js/holds.js?v=4fe8a8bd"></script><script src="js/squad.js?v=4fe8a8bd"></script><script src="js/forge.js?v=4fe8a8bd"></script><script src="js/input.js?v=4fe8a8bd"></script><script src="js/ui.js?v=4fe8a8bd"></script><script src="js/main.js?v=4fe8a8bd"></script>
+</body>
+</html>
