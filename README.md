@@ -8,11 +8,13 @@ A zombie shooter for 1 to 4 players, or you and an AI squad, that runs in the br
 
 1. On github.com press **+**, then **New repository**. Name it `apocalyp-ze`, keep it **Public**, press **Create repository**.
 2. On the next page press **uploading an existing file**.
-3. GitHub refuses the whole game in one go (about 40 MB is too much), so first move the file `surf1024.bin` out of the folder `data` to your desktop. Then open the unzipped folder, select **everything inside it** (`index.html`, `version.txt`, `README.md`, `preview.jpg` and the folders `css`, `js`, `data`) and drag it onto the page. Wait until 77 files are listed, then press **Commit changes**. Now open the folder `data` on GitHub, press **Add file**, then **Upload files**, drop `surf1024.bin` there and commit again.
+3. The game comes in two parts, because GitHub refuses 40 MB in one go. Unzip both. Open the folder of **part 1**, select everything inside it, drag it onto the page, wait until all files are listed and press **Commit changes**. Then press **Add file**, **Upload files** and do the same with **part 2**. Both parts go into the same repository.
 4. Open **Settings**, then **Pages**. Under *Branch* choose **main** and **/ (root)**, press **Save**.
 5. After a minute or two the game is at `https://YOUR-NAME.github.io/apocalyp-ze/`.
 
-**Updating to a newer version:** unzip the update, open the repository, press **Add file**, then **Upload files**, drag in everything from the unzipped folder (not the zip itself) and press **Commit changes**. If GitHub says *The file is too large*, upload fewer files at a time. Files with the same name are replaced. Wait two minutes, then press **Ctrl + F5** on the game page. From this version on, the page also notices by itself when it is an old copy and loads the new one. Everyone in a co-op match needs the same version.
+**Updating to a newer version:** do the same with the two new parts in the same repository: **Add file**, then **Upload files**, everything from the unzipped folder (not the zip itself), **Commit changes**, first part 1, then part 2. Files with the same name are replaced. Wait two minutes, then press **Ctrl + F5** on the game page. From this version on, the page also notices by itself when it is an old copy and loads the new one. Everyone in a co-op match needs the same version.
+
+If a file did not arrive, the start screen says which one, and the game starts by itself once it is there.
 
 `index.html` has to sit at the top of the repository, not inside another folder. Opening it straight from your disk does not work, because browsers block game files loaded that way.
 
