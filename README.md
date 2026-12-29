@@ -24,11 +24,33 @@ Ten areas joined in loops: render hall, cold storage, loading dock, tissue lab, 
 
 - **Break through.** Bricked-up and boarded doors, a roller shutter, plasterboard, windows, crates, sandbags, tables and concrete barriers all break under gunfire, explosives or melee. Doors marked with orange paint lead somewhere. The dead tear down everything but brick, steel and concrete, and the big ones charge through those too.
 - **Traps.** Yellow levers call the freight train through the rail line, electrify the filtration pools or blow the boiler valves. They cost scrip and need time to recharge. They hurt you as well.
-- **24 weapons**, four for each class.
+- **28 weapons**, four for each class.
+
+## Seven classes
+
+Trooper, Pyro, Medic, Rigger, Deadeye, Reaper and the **Dual Slingun**: a gun in each hand, fast on foot, at home with headshots. Four pairs of guns fire in turn, tap for the full rate or hold the button. The nail bomb stuns everything around it, and the Crossfire gadget lets both guns fire at once without using up rounds. Its ten skills cover steady aim or quick draws, headshot streaks, piercing shots, fast reloads, slowing and tripping the dead, and firing at full speed in Flatline.
+
+## Skins
+
+Open **Skins** in the menu. Every operator and every weapon can have its own look: pick one of twelve ready-made skins or choose each color yourself (uniform, armor, trim and pattern, or frame, grip, details and pattern), then one of ten patterns, its size, where it goes, and a finish from matte to chrome for guns. Your friends see your skins in online matches. AI mates wear the skins you made for their class. Everything is saved in the browser.
+
+## Look up
+
+Skitters, the ones that crawl, run along walls and ceilings in every room, round corners and across to where you stand, and then let go. You can hear them scratching. Two or three hits shoot them off the wall. They still cannot land on a stronghold.
+
+## Weight and blood
+
+- **Hits have weight.** Bodies jerk where they are struck and are pushed back according to the gun and their size. Shotguns, heavy pistols and explosives knock the small ones off their feet; they lie there for a moment and climb back up. Thrown against a wall they are hurt and stunned. Bodies and limbs on the floor move when they are shot or blasted.
+- **Guns have weight.** Every weapon kicks on its own springs, less while aiming. **Camera shake and recoil** in Settings turns the camera part down.
+- **Blood stays.** It lands on walls, floors and ceilings, runs down and drips. Pools spread under the bodies, flow together, and whoever walks through leaves tracks.
+
+## HUD size
+
+**Settings**, then **HUD size**, from 60% to 160%. During a match the HUD shows through while you move the slider. On small screens it stops growing before parts of it would touch.
 
 ## Hold your ground
 
-- **Strongholds.** Five steel decks, marked A to E, stand in the render hall, loading dock, yard, freight line and filtration. Walk into a ladder to climb. The dead cannot climb, so they tear at the legs until the deck falls. Weld with **E** to keep it up. Each deck has one ammo box per wave. Gutbags, Scorches, Banshees and bosses still reach you up there.
+- **Strongholds.** Five steel decks, marked A to E, stand in the render hall, loading dock, yard, freight line and filtration. Walk into a ladder to climb. The dead cannot get up there, so they tear at the legs until the deck falls. Weld with **E** to keep it up. Each deck has one ammo box per wave. Gutbags, Scorches, Banshees and bosses still reach you up there.
 - **Size is a warning.** Bigger means tougher and harder hitting. Alphas stand a head taller and burn red at the eyes.
 - **Bosses.** Six of them, drawn at random each match, each with a random trait (Swift, Colossal, Frenzied or Ironclad). In longer matches a wounded one shows up halfway.
 - **Sell and upgrade.** Sell guns back at the pod. Upgrades branch in four steps: the build, an element (Ember, Rime, Arc or Blight), what the element does, and Masterwork.
@@ -100,4 +122,4 @@ The full list is in the game under **Controls**. Phones get touch buttons. If it
 
 ## Changing things
 
-Nothing is minified. Weapons, enemies and perks are in `js/data.js`, everything that breaks and the three traps in `js/plant.js`, strongholds and boss attacks in `js/holds.js`, selling and upgrades in `js/forge.js`, the look of menus and HUD in `css/game.css`, the AI squad in `js/squad.js`, matchmaking, relay and backup line at the top of `js/p2p.js`.
+Nothing is minified. Weapons, enemies and perks are in `js/data.js`, everything that breaks and the three traps in `js/plant.js`, strongholds and boss attacks in `js/holds.js`, selling and upgrades in `js/forge.js`, the look of menus and HUD in `css/game.css`, the AI squad in `js/squad.js`, skins and their presets in `js/skins.js`, matchmaking, relay and backup line at the top of `js/p2p.js`.

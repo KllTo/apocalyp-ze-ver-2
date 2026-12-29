@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-pack="1" data-v="15a2a7ea" data-dv="f2e6dba6">
+<html lang="en" data-pack="1" data-v="fa61db33" data-dv="8ea133ac">
 <head>
 <meta charset="utf-8">
 <title>Apocalyp-ze!</title>
@@ -13,9 +13,11 @@
 // Watches the start. When a file is missing, damaged or cut off, the page says which one instead of waiting forever,
 // tries once more by itself, and starts as soon as the missing files are there.
 var Boot=(function(){var D=document,W=window,t0=Date.now(),el=function(i){return D.getElementById(i)};
-var B={files:["js/anim.js","js/audio.js","js/data.js","js/forge.js","js/fx.js","js/game.js","js/gl.js","js/guard.js","js/holds.js","js/input.js","js/load.js","js/main.js","js/math.js","js/net.js","js/p2p.js","js/plant.js","js/player.js","js/shaders.js","js/squad.js","js/textures.js","js/ui.js","js/world.js","js/zeds.js","css/game.css","data/blood.webp","data/boss.mp3","data/calm.mp3","data/combat.mp3","data/dir.webp","data/light.webp","data/m/abattoir.bin","data/m/banshee.bin","data/m/brood.bin","data/m/bulwark.bin","data/m/butcher.bin","data/m/conductor.bin","data/m/fp_deadeye.bin","data/m/fp_medic.bin","data/m/fp_pyro.bin","data/m/fp_reaper.bin","data/m/fp_rigger.bin","data/m/fp_trooper.bin","data/m/gutbag.bin","data/m/index.json","data/m/juggernaut.bin","data/m/op_deadeye.bin","data/m/op_medic.bin","data/m/op_pyro.bin","data/m/op_reaper.bin","data/m/op_rigger.bin","data/m/op_trooper.bin","data/m/rime.bin","data/m/ripper.bin","data/m/scorch.bin","data/m/shade.bin","data/m/shambler.bin","data/m/siege.bin","data/m/skitter.bin","data/m/smelter.bin","data/props.json","data/props.png","data/sfx.json","data/sfx.mp3","data/surf1024.bin","data/surf256.bin","data/surf512.bin","data/ui/deadeye.webp","data/ui/medic.webp","data/ui/pyro.webp","data/ui/reaper.webp","data/ui/rigger.webp","data/ui/trooper.webp","data/world.json","data/world.png"],miss:[],err:'',main:0,dead:0,late_:0};
+var B={files:["js/anim.js","js/audio.js","js/blood.js","js/crawl.js","js/data.js","js/forge.js","js/fx.js","js/game.js","js/gl.js","js/guard.js","js/holds.js","js/input.js","js/load.js","js/main.js","js/math.js","js/net.js","js/p2p.js","js/phys.js","js/plant.js","js/player.js","js/shaders.js","js/skins.js","js/squad.js","js/textures.js","js/ui.js","js/world.js","js/zeds.js","css/game.css","data/blood.webp","data/boss.mp3","data/calm.mp3","data/combat.mp3","data/dir.webp","data/light.webp","data/m/abattoir.bin","data/m/banshee.bin","data/m/brood.bin","data/m/bulwark.bin","data/m/butcher.bin","data/m/conductor.bin","data/m/fp_deadeye.bin","data/m/fp_medic.bin","data/m/fp_pyro.bin","data/m/fp_reaper.bin","data/m/fp_rigger.bin","data/m/fp_slinger.bin","data/m/fp_trooper.bin","data/m/gutbag.bin","data/m/index.json","data/m/juggernaut.bin","data/m/op_deadeye.bin","data/m/op_medic.bin","data/m/op_pyro.bin","data/m/op_reaper.bin","data/m/op_rigger.bin","data/m/op_slinger.bin","data/m/op_trooper.bin","data/m/rime.bin","data/m/ripper.bin","data/m/scorch.bin","data/m/shade.bin","data/m/shambler.bin","data/m/siege.bin","data/m/skitter.bin","data/m/smelter.bin","data/props.json","data/props.png","data/sfx.json","data/sfx.mp3","data/skins.bin","data/surf1024.bin","data/surf256.bin","data/surf512.bin","data/ui/deadeye.webp","data/ui/medic.webp","data/ui/pyro.webp","data/ui/reaper.webp","data/ui/rigger.webp","data/ui/slinger.webp","data/ui/trooper.webp","data/world.json","data/world.png"],miss:[],err:'',main:0,dead:0,late_:0};
 var url=function(f){return f+(f.indexOf('?')<0?'?':'&')+'t='+Date.now()},name=function(u){return u.replace(/^.*?((?:js|css|data)\/[^?#]*).*$/,'$1')};
-var show=function(t,btn){if(el('load'))el('load').hidden=true;if(el('menu'))el('menu').hidden=true;var f=el('fail');if(!f)return;f.hidden=false;el('failt').textContent=t;el('failb').textContent=btn||'Try again';el('failb').onclick=function(){location.reload()}};
+// start again, and this time take nothing from the browser's own store
+var anew=function(){try{sessionStorage.setItem('apocalypze.nc','1')}catch(e){}location.reload()};
+var show=function(t,btn){if(el('load'))el('load').hidden=true;if(el('menu'))el('menu').hidden=true;var f=el('fail');if(!f)return;f.hidden=false;el('failt').textContent=t;el('failb').textContent=btn||'Try again';el('failb').onclick=anew};
 // which of these files does the website not have? null: the website itself cannot be reached
 B.scan=function(list){var q=list.slice(),bad=[],off=0,one=function(){if(!q.length)return;var f=q.shift();return fetch(url(f),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.status===404||r.status===410)bad.push(f)},function(){off++}).then(one)};var r=[];for(var i=0;i<8;i++)r.push(one());return Promise.all(r).then(function(){return off&&off>=list.length?null:list.filter(function(f){return bad.indexOf(f)>=0})})};
 var said=function(m){return'Part of the game is missing on this website: '+(m.length===1?'the file ':m.length+' files, ')+m.slice(0,4).join(', ')+(m.length>4?' and '+(m.length-4)+' more':'')+'.'};
@@ -29,9 +31,9 @@ B.fail=function(why,e){if(e&&!B.err)B.err=String(e.message||e);if(B.dead||W.read
    if(!el('fail').hidden)return; // the graphics guard has taken over
    if(!m)return show('The website does not answer. Check your internet connection, then try again.');
    if(m.length){show(said(m)+' If this is your site: upload every part of the game into this same repository. The game starts by itself about a minute after the last file is there.');
-    var iv=setInterval(function(){B.scan(m).then(function(x){if(x&&!x.length){clearInterval(iv);location.reload()}})},12000);return}
+    var iv=setInterval(function(){B.scan(m).then(function(x){if(x&&!x.length){clearInterval(iv);anew()}})},12000);return}
    // everything is there now: it was a hiccup, or the browser had kept a bad copy
-   if(again()){var s=B.miss.length?[].filter.call(D.querySelectorAll('script[src],link[href*="css/game"]'),function(x){return B.miss.indexOf(name(x.src||x.href))>=0}).map(function(x){return fetch(x.src||x.href,{cache:'reload'}).catch(function(){})}):[];return Promise.all(s).then(function(){location.reload()})}
+   if(again()){var s=B.miss.length?[].filter.call(D.querySelectorAll('script[src],link[href*="css/game"]'),function(x){return B.miss.indexOf(name(x.src||x.href))>=0}).map(function(x){return fetch(x.src||x.href,{cache:'reload'}).catch(function(){})}):[];return Promise.all(s).then(anew)}
    show('The game could not start. '+(why?why+' ':'')+(B.err&&B.err!==why?'('+B.err+') ':'')+'If this is your site, one of the files may be damaged or from an older version: upload the complete game again, then press Ctrl + F5.')})};
  D.body?go():D.addEventListener('DOMContentLoaded',go)};
 // after the start only a note, for files that come later such as sounds
@@ -45,7 +47,7 @@ var last='',at=t0;var tk=setInterval(function(){if(W.ready||B.dead){clearInterva
 return B})();
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="css/game.css?v=a643c800">
+<link rel="stylesheet" href="css/game.css?v=2b71a778">
 </head>
 <body>
 <canvas id="c" aria-label="Game view"></canvas>
@@ -53,7 +55,7 @@ return B})();
 <div id="fail" hidden><div class="ld"><h1 class="logo">Apocalyp-<em>ze!</em></h1><p id="failt"></p><button id="failb" class="big">Try again</button></div></div>
 
 <main id="menu" hidden>
- <header><h1 class="logo">Apocalyp-<em>ze!</em></h1><nav id="nav"><button data-t="play">Play</button><button data-t="join">Join a match</button><button data-t="op">Operator</button><button data-t="set">Settings</button><button data-t="how">Controls</button></nav></header>
+ <header><h1 class="logo">Apocalyp-<em>ze!</em></h1><nav id="nav"><button data-t="play">Play</button><button data-t="join">Join a match</button><button data-t="op">Operator</button><button data-t="skin">Skins</button><button data-t="set">Settings</button><button data-t="how">Controls</button></nav></header>
  <section id="panel"></section>
 </main>
 
@@ -76,6 +78,6 @@ return B})();
 <div id="shop" class="ov" hidden></div>
 <div id="pause" class="ov" hidden></div>
 <div id="res" class="ov" hidden></div>
-<script src="js/math.js?v=a643c800"></script><script src="js/shaders.js?v=a643c800"></script><script src="js/gl.js?v=a643c800"></script><script src="js/textures.js?v=a643c800"></script><script src="js/anim.js?v=a643c800"></script><script src="js/data.js?v=a643c800"></script><script src="js/guard.js?v=a643c800"></script><script src="js/load.js?v=a643c800"></script><script src="js/audio.js?v=a643c800"></script><script src="js/world.js?v=a643c800"></script><script src="js/fx.js?v=a643c800"></script><script src="js/zeds.js?v=a643c800"></script><script src="js/player.js?v=a643c800"></script><script src="js/p2p.js?v=a643c800"></script><script src="js/net.js?v=a643c800"></script><script src="js/game.js?v=a643c800"></script><script src="js/plant.js?v=a643c800"></script><script src="js/holds.js?v=a643c800"></script><script src="js/squad.js?v=a643c800"></script><script src="js/forge.js?v=a643c800"></script><script src="js/input.js?v=a643c800"></script><script src="js/ui.js?v=a643c800"></script><script src="js/main.js?v=a643c800"></script>
+<script src="js/math.js?v=2b71a778"></script><script src="js/shaders.js?v=2b71a778"></script><script src="js/gl.js?v=2b71a778"></script><script src="js/textures.js?v=2b71a778"></script><script src="js/anim.js?v=2b71a778"></script><script src="js/data.js?v=2b71a778"></script><script src="js/guard.js?v=2b71a778"></script><script src="js/load.js?v=2b71a778"></script><script src="js/audio.js?v=2b71a778"></script><script src="js/world.js?v=2b71a778"></script><script src="js/fx.js?v=2b71a778"></script><script src="js/blood.js?v=2b71a778"></script><script src="js/zeds.js?v=2b71a778"></script><script src="js/crawl.js?v=2b71a778"></script><script src="js/skins.js?v=2b71a778"></script><script src="js/player.js?v=2b71a778"></script><script src="js/phys.js?v=2b71a778"></script><script src="js/p2p.js?v=2b71a778"></script><script src="js/net.js?v=2b71a778"></script><script src="js/game.js?v=2b71a778"></script><script src="js/plant.js?v=2b71a778"></script><script src="js/holds.js?v=2b71a778"></script><script src="js/squad.js?v=2b71a778"></script><script src="js/forge.js?v=2b71a778"></script><script src="js/input.js?v=2b71a778"></script><script src="js/ui.js?v=2b71a778"></script><script src="js/main.js?v=2b71a778"></script>
 </body>
 </html>
